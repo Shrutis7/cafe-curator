@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cafe Curator — Find cafes near you</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <!-- External stylesheet (Step 2 will create styles.css) -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Small inline fallback styling so hero image shows even if styles.css isn't created yet -->
+  <style>
+    :root{ --accent:#ff9800; --muted:#222; --light:#fff; }
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;}
+    .hero{
+      position:relative;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:var(--light);
+      /* background image (coffee shop). Remove this inline rule later if you prefer styles.css control */
+      background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;
+      background-position:center;
+    }
+    .hero .overlay{
+      position:absolute; inset:0; background:rgba(0,0,0,0.55);
+    }
+    .hero-inner{position:relative; z-index:2; max-width:900px; padding: 2rem;}
+    .hero h1{font-size:2.6rem; margin:0 0 0.5rem;}
+    .hero .tag{font-size:1.1rem; margin-bottom:1.25rem; opacity:0.95;}
+    .cta-row{display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+    .btn{display:inline-block;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffb347);color:#fff;border:none}
+    .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.85);color:#fff}
+    /* basic main/content fallback so page doesn't look empty before styles.css */
+    .container{padding:48px 18px; background:#fff; color:#333}
+    .card-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .feature{background:#fff;border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .site-footer{padding:18px;text-align:center;color:#666}
+    @media (max-width:600px){ .hero h1{font-size:1.8rem} }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-inner">
+      <h1>Discover cafés nearby ☕</h1>
+      <p class="tag">Tasty coffee, cozy seats, and Wi-Fi — find your next favorite spot.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="map.html">Find Cafes Near Me</a>
+        <a class="btn btn-outline" href="#how">How it works</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="how">
+    <section class="card-grid" aria-label="features">
+      <article class="feature">
+        <h3>Map-first discovery</h3>
+        <p>See cafés pinned on a beautiful interactive map. Tap any marker for details.</p>
+      </article>
+
+      <article class="feature">
+        <h3>Detailed pages</h3>
+        <p>Open full info: photos, facilities, opening hours, and directions.</p>
+      </article>
+
+      <article class="feature">
+        <h3>Save favorites</h3>
+        <p>Save cafés to view later — stored locally in your browser.</p>
+      </article>
+    </section>
+
+    <section class="promo" style="margin-top:28px;text-align:center">
+      <h2 style="margin-bottom:8px">Polished, responsive, and fast</h2>
+      <p style="margin:0">Designed for mobile-first discovery — inspired by premium coffee templates.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Made with ☕ by you · Prototype</small>
+  </footer>
+</body>
+</html>

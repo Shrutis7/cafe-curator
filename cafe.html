@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cafe Details — Cafe Curator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="cafe-page">
+  <header class="topbar">
+    <a class="btn btn-outline" href="map.html">← Back to Map</a>
+  </header>
+
+  <main class="container" id="cafe-details">
+    <h2>Loading cafe details...</h2>
+  </main>
+
+  <div id="map" style="height: 400px; margin: 20px;"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name") || "Cafe";
+    const lat = parseFloat(params.get("lat"));
+    const lon = parseFloat(params.get("lon"));
+
+    const container = document.getElementById("cafe-details");
+
+    if (!lat || !lon) {
+      container.innerHTML = `<h2>Location not available</h2>`;
+    } else {
+      container.innerHTML = `
+        <h2>${name}</h2>
+        <p>📍 Coordinates: ${lat}, ${lon}</p>
+        <p>🍰 Facilities: Free Wi-Fi, Bakery, Outdoor Seating</p>
+        <p>⏰ Opening Hours: 8 AM – 10 PM</p>
+        <a class="btn btn-primary" target="_blank"
+           href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}">
+           Get Directions on Google Maps
+        </a>
+      `;
+
+      // Leaflet map
+      const map = L.map('map').setView([lat, lon], 17);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      L.marker([lat, lon]).addTo(map).bindPopup(name).openPopup();
+    }
+  </script>
+</body>
+</html>
